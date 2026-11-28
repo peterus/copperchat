@@ -7,6 +7,14 @@ All notable changes to CopperChat are documented in this file. The format follow
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-11-28
+
+### Fixed
+
+- Agent runs no longer stop with "JSON message exceeded maximum buffer size" when a tool
+  returns a large image (full board renders with copper pours exceed the SDK's 1 MiB
+  default); the main agent now uses the same 64 MiB buffer as the researcher.
+
 ## [0.13.0] - 2026-11-28
 
 ### Added — Board layout
@@ -495,7 +503,8 @@ projects, in the browser on desktop, iPad and iPhone.
 - The KiCanvas patches live in this repository (`frontend/vendor-patches/kicanvas/`), not in
   an upstream fork; the main JavaScript chunk is large (~590 kB).
 
-[Unreleased]: https://github.com/peterus/copperchat/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/peterus/copperchat/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/peterus/copperchat/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/peterus/copperchat/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/peterus/copperchat/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/peterus/copperchat/compare/v0.10.0...v0.11.0
