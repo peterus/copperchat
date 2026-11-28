@@ -92,6 +92,8 @@ def test_options_disable_builtins_and_guard_only_our_tools(settings, project):
     assert opts.allowed_tools == []
     assert set(opts.mcp_servers) == {"copperchat"}  # type: ignore[arg-type]
     assert isinstance(opts.system_prompt, str)
+    # Board renders exceed the SDK's 1 MiB default line buffer (PROD 2026-11-28).
+    assert opts.max_buffer_size is not None and opts.max_buffer_size >= 32 * 1024 * 1024
     assert "CopperChat" in opts.system_prompt and "Claude Code" not in opts.system_prompt
     assert '"demo"' in opts.system_prompt
     assert opts.include_partial_messages is True

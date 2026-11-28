@@ -79,6 +79,9 @@ from copperchat.tools import ToolContext, ToolSpec
 
 log = logging.getLogger(__name__)
 
+# Same limit as the research runner (research/runner.py).
+MAX_BUFFER_BYTES = 64 * 1024 * 1024
+
 SYSTEM_PROMPT = """You are CopperChat, an assistant for KiCad schematic and PCB design, running \
 inside the self-hosted CopperChat web app (Powered by Claude).
 
@@ -264,6 +267,9 @@ def build_options(
         env=env,
         include_partial_messages=True,
         setting_sources=[],
+        # The SDK's default 1 MiB stdout line limit is too small for tool results that
+        # carry rendered images (a board render with pours exceeds it and kills the run).
+        max_buffer_size=MAX_BUFFER_BYTES,
     )
     if skills is not None:
         options = apply_skills(options, skills)
