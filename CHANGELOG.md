@@ -7,6 +7,8 @@ All notable changes to CopperChat are documented in this file. The format follow
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-28
+
 ### Added — Board layout
 
 - **Board sessions**: the agent lays out the board from the schematic step by step (S0–S9:
@@ -493,7 +495,8 @@ projects, in the browser on desktop, iPad and iPhone.
 - The KiCanvas patches live in this repository (`frontend/vendor-patches/kicanvas/`), not in
   an upstream fork; the main JavaScript chunk is large (~590 kB).
 
-[Unreleased]: https://github.com/peterus/copperchat/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/peterus/copperchat/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/peterus/copperchat/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/peterus/copperchat/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/peterus/copperchat/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/peterus/copperchat/compare/v0.9.1...v0.10.0
